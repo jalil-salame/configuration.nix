@@ -7,7 +7,9 @@
   "automergeStrategy": "fast-forward",
   "automergeType": "pr",
   "commitBodyTable": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prCreation": "immediate",
   "extends": [
     "config:best-practices"
