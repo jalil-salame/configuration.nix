@@ -10,5 +10,4 @@ jobs:
       - uses: https://git.salame.cl/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: nix --version
       - name: Validate renovaterc.json
-        run: |
-          nix shell nixpkgs#renovate --command renovate-config-validator
+        run: renovate-config-validator
