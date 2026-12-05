@@ -17,9 +17,14 @@ in
           pkgs.pinentry-qt
         ];
         # Fix xdg-portals issue issue: https://github.com/NixOS/nixpkgs/issues/189851
-        systemd.user.extraConfig = ''
-          DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
-        '';
+        systemd.user.settings.Manager.DefaultEnvironment = "PATH=${
+          lib.makeSearchPath "bin" [
+            "/run/wrappers"
+            "/etc/profiles/per-user/%u"
+            "/nix/var/nix/profiles/default"
+            "/run/current-system/sw"
+          ]
+        }";
 
         fonts.fontDir.enable = true;
         programs.dconf.enable = true;
