@@ -13,7 +13,6 @@ in
         environment.systemPackages = [
           pkgs.adwaita-icon-theme
           pkgs.adwaita-qt
-          pkgs.nordzy-cursor-theme
           pkgs.pinentry-qt
         ];
         # Fix xdg-portals issue issue: https://github.com/NixOS/nixpkgs/issues/189851

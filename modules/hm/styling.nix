@@ -26,5 +26,7 @@ in
         zathura.enable = true;
       })
     ];
+
+    home.pointerCursor.enable = lib.mkDefault (cfg.styling.enable && cfg.gui.enable);
   };
 }
