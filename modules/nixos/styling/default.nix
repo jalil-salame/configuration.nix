@@ -1,7 +1,6 @@
 { lib, pkgs, ... }@args:
 let
   cfg = args.config.jconfig.styling;
-  enable = args.config.jconfig.enable && cfg.enable;
   gui = args.config.jconfig.gui.enable;
 in
 {
@@ -9,9 +8,14 @@ in
     (import ../../shared/starship.nix { cfg = args.config.jconfig; })
   ];
 
-  config = lib.mkIf enable {
+  config = lib.mkIf args.config.jconfig.enable {
     catppuccin = lib.mkMerge [
-      { tty.enable = true; }
+      {
+        enable = lib.mkDefault cfg.enable;
+        autoEnable = lib.mkDefault false;
+
+        tty.enable = true;
+      }
       (lib.mkIf gui {
         cursors.enable = true;
         gtk.icon.enable = true;

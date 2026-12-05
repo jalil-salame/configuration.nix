@@ -3,9 +3,12 @@ let
   cfg = config.jhome;
 in
 {
-  config = lib.mkIf (cfg.enable && cfg.styling.enable) {
+  config = lib.mkIf cfg.enable {
     catppuccin = lib.mkMerge [
       {
+        enable = lib.mkDefault cfg.styling.enable;
+        autoEnable = lib.mkDefault false;
+
         bat.enable = true;
         btop.enable = true;
         delta.enable = true;
