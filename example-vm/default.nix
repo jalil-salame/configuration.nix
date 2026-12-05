@@ -16,7 +16,7 @@
     home = {
       username = "jdoe";
       homeDirectory = "/home/jdoe";
-      stateVersion = "26.05";
+      stateVersion = "26.11";
     };
     jhome = {
       enable = true;
