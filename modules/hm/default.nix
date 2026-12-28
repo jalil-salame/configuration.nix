@@ -152,8 +152,6 @@ in
             ControlPersist = lib.mkDefault "no";
           };
         };
-        # cd replacement
-        zoxide.enable = true;
       };
 
       services = {
